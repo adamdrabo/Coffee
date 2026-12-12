@@ -23,11 +23,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
-import com.adamdrabo.coffee.R
 import com.adamdrabo.coffee.data.CoffeeType
+import com.adamdrabo.coffee.resources.Res
+import com.adamdrabo.coffee.resources.americano_top_view
+import com.adamdrabo.coffee.resources.cappuchino_top_view
+import com.adamdrabo.coffee.resources.espresso_top_view
+import com.adamdrabo.coffee.resources.latte_top_view
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
 import java.util.Locale
 import kotlin.math.absoluteValue
 
@@ -105,10 +110,10 @@ private fun CoffeeCard(coffee: CoffeeType, modifier: Modifier = Modifier) {
     }
 }
 
-private val CoffeeType.imageRes: Int
+private val CoffeeType.imageRes: DrawableResource
     get() = when (this) {
-        CoffeeType.ESPRESSO -> R.drawable.espresso_top_view
-        CoffeeType.LATTE -> R.drawable.latte_top_view
-        CoffeeType.CAPPUCCINO -> R.drawable.cappuchino_top_view
-        CoffeeType.AMERICANO -> R.drawable.americano_top_view
+        CoffeeType.ESPRESSO -> Res.drawable.espresso_top_view
+        CoffeeType.LATTE -> Res.drawable.latte_top_view
+        CoffeeType.CAPPUCCINO -> Res.drawable.cappuchino_top_view
+        CoffeeType.AMERICANO -> Res.drawable.americano_top_view
     }
