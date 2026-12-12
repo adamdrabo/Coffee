@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Coffee"
 include(":app")
+include(":shared")
