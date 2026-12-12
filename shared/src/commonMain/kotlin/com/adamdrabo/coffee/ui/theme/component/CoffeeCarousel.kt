@@ -33,7 +33,7 @@ import com.adamdrabo.coffee.resources.espresso_top_view
 import com.adamdrabo.coffee.resources.latte_top_view
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
-import java.util.Locale
+import com.adamdrabo.coffee.ui.formatPrice
 import kotlin.math.absoluteValue
 
 @Composable
@@ -101,7 +101,7 @@ private fun CoffeeCard(coffee: CoffeeType, modifier: Modifier = Modifier) {
             ) {
                 Text(text = coffee.displayName(), style = MaterialTheme.typography.titleMedium)
                 Text(
-                    text = "%.2f $".format(Locale.CANADA_FRENCH, coffee.basePrice),
+                    text = formatPrice(coffee.basePrice),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.secondary
                 )

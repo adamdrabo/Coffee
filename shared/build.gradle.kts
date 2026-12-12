@@ -29,6 +29,8 @@ kotlin {
         commonMain.dependencies {
             implementation("org.jetbrains.compose.runtime:runtime:1.13.0")
             api("org.jetbrains.compose.material3:material3:1.13.0-rc01")
+            api("org.jetbrains.compose.material:material-icons-extended:1.7.3")
+            implementation("org.jetbrains.compose.ui:ui-tooling-preview:1.13.0")
             api("org.jetbrains.compose.components:components-resources:1.13.0")
             api("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
         }

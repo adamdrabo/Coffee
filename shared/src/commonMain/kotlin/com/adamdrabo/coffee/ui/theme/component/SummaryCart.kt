@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import java.util.Locale
+import com.adamdrabo.coffee.ui.formatPrice
 
 @Composable
 fun PriceSummary(
@@ -68,8 +68,6 @@ private fun PriceLine(label: String, amount: Double) {
     }
 }
 
-private fun formatPrice(amount: Double): String =
-    "%.2f $".format(Locale.CANADA_FRENCH, amount)
 
 
 @Preview(showBackground = true)

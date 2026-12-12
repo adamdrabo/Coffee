@@ -9,7 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import java.util.Locale
+import com.adamdrabo.coffee.ui.formatPrice
 
 @Composable
 fun PayButton(
@@ -28,7 +28,7 @@ fun PayButton(
             .height(56.dp)
     ) {
         Text(
-            text = "Payer %.2f $".format(Locale.CANADA_FRENCH, total),
+            text = "Payer ${formatPrice(total)}",
             style = MaterialTheme.typography.labelLarge
         )
     }

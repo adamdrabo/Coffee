@@ -15,7 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import java.util.Locale
+import com.adamdrabo.coffee.ui.formatPrice
 
 @Composable
 fun PriceBar(price: Double, onAddClick: () -> Unit, modifier: Modifier = Modifier) {
@@ -37,7 +37,7 @@ fun PriceBar(price: Double, onAddClick: () -> Unit, modifier: Modifier = Modifie
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Text(text = "%.2f $".format(Locale.CANADA_FRENCH, price), style = MaterialTheme.typography.titleLarge)
+                Text(text = formatPrice(price), style = MaterialTheme.typography.titleLarge)
             }
             Button(onClick = onAddClick, modifier = Modifier.height(52.dp), shape = RoundedCornerShape(16.dp)) {
                 Text(text = "Ajouter au panier")

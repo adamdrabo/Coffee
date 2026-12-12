@@ -9,7 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.adamdrabo.coffee.data.CartItem
-import java.util.Locale
+import com.adamdrabo.coffee.ui.formatPrice
 
 @Composable
 fun ReceiptItemRow(
@@ -32,7 +32,7 @@ fun ReceiptItemRow(
             )
         }
         Text(
-            text = "%.2f $".format(Locale.CANADA_FRENCH, item.lineTotal),
+            text = formatPrice(item.lineTotal),
             style = MaterialTheme.typography.bodyLarge
         )
     }

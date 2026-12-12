@@ -33,7 +33,7 @@ import com.adamdrabo.coffee.data.CartItem
 import com.adamdrabo.coffee.data.CoffeeSize
 import com.adamdrabo.coffee.data.CoffeeType
 import com.adamdrabo.coffee.ui.theme.CoffeeTheme
-import java.util.Locale
+import com.adamdrabo.coffee.ui.formatPrice
 
 
 @Composable
@@ -83,7 +83,7 @@ fun CartItemRow(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = "%.2f $".format(Locale.CANADA_FRENCH, item.lineTotal),
+                    text = formatPrice(item.lineTotal),
                     style = MaterialTheme.typography.bodyMedium,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
