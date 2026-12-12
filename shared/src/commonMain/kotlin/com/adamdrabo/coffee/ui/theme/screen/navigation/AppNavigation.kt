@@ -7,6 +7,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import androidx.savedstate.read
 import com.adamdrabo.coffee.data.Cart
 import com.adamdrabo.coffee.ui.theme.screen.CartScreen
 import com.adamdrabo.coffee.ui.theme.screen.HomeScreen
@@ -49,7 +50,7 @@ fun AppNavigation(modifier: Modifier = Modifier) {
             route = Routes.RECEIPT,
             arguments = listOf(navArgument("orderNumber") { type = NavType.IntType })
         ) { backStackEntry ->
-            val orderNumber = backStackEntry.arguments?.getInt("orderNumber") ?: -1
+            val orderNumber = backStackEntry.arguments?.read { getInt("orderNumber") } ?: -1
             ReceiptScreen(
                 orderNumber = orderNumber,
                 onNewOrder = { navController.popBackStack(Routes.HOME, inclusive = false) }
