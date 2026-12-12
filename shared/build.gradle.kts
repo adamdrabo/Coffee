@@ -1,5 +1,4 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import java.lang.module.ModuleFinder.compose
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -12,7 +11,7 @@ kotlin {
     android {
         namespace = "com.adamdrabo.coffee.shared"
         compileSdk {
-            version = release(37) { minorApiLevel = 1}
+            version = release(37) { minorApiLevel = 1 }
         }
         minSdk = 26
         compilerOptions {
@@ -22,8 +21,13 @@ kotlin {
             enable = true
         }
     }
-    iosArm64()
-    iosSimulatorArm64()
+
+    listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
+        target.binaries.framework {
+            baseName = "Shared"
+            isStatic = true
+        }
+    }
 
     sourceSets {
         commonMain.dependencies {
