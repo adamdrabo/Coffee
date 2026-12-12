@@ -1,11 +1,13 @@
 package com.adamdrabo.coffee.data
 
 import androidx.compose.runtime.mutableStateListOf
-import java.time.LocalDateTime
 import kotlin.math.roundToInt
+import kotlin.time.Clock
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 
 object Cart {
-    private  val listOfArticle = mutableStateListOf<CartItem>()
+    private val listOfArticle = mutableStateListOf<CartItem>()
     val items: List<CartItem>
         get() = listOfArticle
 
@@ -55,12 +57,12 @@ object Cart {
     }
 
     fun checkout(): Receipt {
-        require(listOfArticle.isNotEmpty()) { "Le panier ne peut pas être vide lors du paiement."}
+        require(listOfArticle.isNotEmpty()) { "Le panier ne peut pas être vide lors du paiement." }
 
         val receipt = Receipt(
             orderList = listOfArticle.toList(),
             orderNumber = currentOrderNumber++,
-            orderDate = LocalDateTime.now(),
+            orderDate = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()),
             tps = tps,
             tvq = tvq
         )
@@ -69,9 +71,7 @@ object Cart {
         return receipt
     }
 
-
     fun count(): Int {
         return listOfArticle.sumOf { it.quantity }
     }
-
 }

@@ -1,6 +1,6 @@
 package com.adamdrabo.coffee.data
 
-import java.time.LocalDateTime
+import kotlinx.datetime.LocalDateTime
 
 data class Receipt(
     val orderList: List<CartItem>,

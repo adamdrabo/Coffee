@@ -18,9 +18,29 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
-import java.util.Locale
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.format.MonthNames
+import kotlinx.datetime.format.Padding
+import kotlinx.datetime.format.char
+
+private val receiptDateFormat = LocalDateTime.Format {
+    day(padding = Padding.NONE)
+    char(' ')
+    monthName(
+        MonthNames(
+            listOf(
+                "janv.", "févr.", "mars", "avr.", "mai", "juin",
+                "juill.", "août", "sept.", "oct.", "nov.", "déc."
+            )
+        )
+    )
+    char(' ')
+    year()
+    chars(", ")
+    hour(padding = Padding.NONE)
+    chars(" h ")
+    minute()
+}
 
 @Composable
 fun ReceiptHeader(
@@ -28,8 +48,6 @@ fun ReceiptHeader(
     orderDate: LocalDateTime,
     modifier: Modifier = Modifier
 ) {
-    val formatter = DateTimeFormatter.ofPattern("d MMM yyyy, H 'h' mm", Locale.CANADA_FRENCH)
-
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -56,7 +74,7 @@ fun ReceiptHeader(
             style = MaterialTheme.typography.headlineMedium
         )
         Text(
-            text = "Commande n° $orderNumber · ${orderDate.format(formatter)}",
+            text = "Commande n° $orderNumber · ${receiptDateFormat.format(orderDate)}",
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
