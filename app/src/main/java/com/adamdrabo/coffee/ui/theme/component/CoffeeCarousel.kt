@@ -26,6 +26,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import com.adamdrabo.coffee.R
 import com.adamdrabo.coffee.data.CoffeeType
 import java.util.Locale
 import kotlin.math.absoluteValue
@@ -103,3 +104,11 @@ private fun CoffeeCard(coffee: CoffeeType, modifier: Modifier = Modifier) {
         }
     }
 }
+
+private val CoffeeType.imageRes: Int
+    get() = when (this) {
+        CoffeeType.ESPRESSO -> R.drawable.espresso_top_view
+        CoffeeType.LATTE -> R.drawable.latte_top_view
+        CoffeeType.CAPPUCCINO -> R.drawable.cappuchino_top_view
+        CoffeeType.AMERICANO -> R.drawable.americano_top_view
+    }
